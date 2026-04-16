@@ -4,7 +4,7 @@ import banner from '../../assets/img/nu_bulldogex_banner.jpg';
 const HomePage = () => {
     return (
         <div className="flex w-full flex-col gap-6">
-            <section className="relative min-h-[28rem] overflow-hidden border-y-2 border-zinc-900 bg-zinc-900 px-4 py-10 sm:px-6 lg:px-8">
+            <section className="relative min-h-[28rem] overflow-hidden border-y-2 border-[#FF9D00] bg-zinc-900 px-4 py-10 sm:px-6 lg:px-8">
                 <img
                     src={banner}
                     alt=""
@@ -36,12 +36,15 @@ const HomePage = () => {
                 </div>
             </section>
 
-            <section className="border-y-2 border-zinc-900 bg-zinc-50 px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
-                <div className="mb-6">
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-zinc-500">
+            <section className="bg-zinc-50 px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
+                <div className="mb-10 flex flex-col items-center text-center sm:items-start sm:text-left">
+                    <p className="text-[11px] font-bold uppercase tracking-[0.3em] text-[#FF9D00]">
                         Store Overview
                     </p>
-                    <h2 className="mt-2 text-2xl font-semibold text-zinc-900">Quick shopping blocks</h2>
+                    <h2 className="mt-2 text-3xl font-black tracking-tight text-zinc-900 sm:text-4xl">
+                        Quick shopping blocks
+                    </h2>
+                    <div className="mt-4 h-1.5 w-12 rounded-full bg-[#001F3F]" />
                 </div>
 
                 <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -72,47 +75,44 @@ const HomePage = () => {
                 </div>
             </section>
 
-            <section className="border-y-2 border-zinc-900 bg-zinc-50 px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
-                <div className="mb-6">
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-zinc-500">
+            <section className="bg-white px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
+                <div className="mb-10 flex flex-col items-center text-center sm:items-start sm:text-left">
+                    <p className="text-[11px] font-bold uppercase tracking-[0.3em] text-[#FF9D00]">
                         Shop Sections
                     </p>
-                    <h2 className="mt-2 text-2xl font-semibold text-zinc-900">Simple store cards</h2>
+                    <h2 className="mt-2 text-3xl font-black tracking-tight text-zinc-900 sm:text-4xl">
+                        Explore our collections
+                    </h2>
+                    <div className="mt-4 h-1.5 w-12 rounded-full bg-[#001F3F]" />
                 </div>
 
                 <div className="grid gap-4 md:grid-cols-3">
-                    <article className="rounded-3xl border-2 border-zinc-900 bg-zinc-100 p-4">
-                        <div className="flex aspect-4/3 items-center justify-center rounded-[1.25rem] bg-zinc-200">
-                            <div className="h-12 w-12 border-2 border-zinc-300 bg-zinc-100" />
-                        </div>
-                        <h3 className="mt-4 text-lg font-semibold text-zinc-900">Daily Essentials</h3>
+                    <article className="rounded-3xl border-2 border-[#001F3F] bg-white p-4">
+                        <img src="https://chrissports.com/cdn/shop/files/STICKERLONGNU_800x.jpg?v=1715795495" alt="" />
+                        <h3 className="mt-4 text-lg font-semibold text-zinc-900">UAAP Essentials</h3>
                         <p className="mt-3 text-sm leading-6 text-zinc-600">
-                            Bags, tumblers, lanyards, and items used every school day.
+                            Bags, tumblers, lanyards, and items used every UAAP game day.
                         </p>
                         <Button to="/products" className="mt-4" variant="primary">View Products</Button>
                     </article>
 
-                    <article className="rounded-3xl border-2 border-zinc-900 bg-zinc-100 p-4">
-                        <div className="flex aspect-4/3 items-center justify-center rounded-[1.25rem] bg-zinc-200">
-                            <div className="h-12 w-12 border-2 border-zinc-300 bg-zinc-100" />
-                        </div>
-                        <h3 className="mt-4 text-lg font-semibold text-zinc-900">Study Supplies</h3>
-                        <p className="mt-3 text-sm leading-6 text-zinc-600">
-                            Notes, desk tools, and study kits for class and review weeks.
-                        </p>
-                        <Button to="/products" className="mt-4" variant="primary">Shop Supplies</Button>
-                    </article>
-
-                    <article className="rounded-3xl border-2 border-zinc-900 bg-zinc-100 p-4">
-                        <div className="flex aspect-4/3 items-center justify-center rounded-[1.25rem] bg-zinc-200">
-                            <div className="h-12 w-12 border-2 border-zinc-300 bg-zinc-100" />
-                        </div>
+                    <article className="rounded-3xl border-2 border-[#001F3F] bg-white p-4">
+                        <img src="https://chrissports.com/cdn/shop/files/JACKETNU1_360x.jpg?v=1730775856" alt="" />
                         <h3 className="mt-4 text-lg font-semibold text-zinc-900">Campus Apparel</h3>
                         <p className="mt-3 text-sm leading-6 text-zinc-600">
-                            Comfortable pieces for class days, commute days, and weekends.
+                            Campus uniforms, statement shirts, and comfortable layers for class and campus life.
+                        </p>
+                        <Button to="/products" className="mt-4" variant="primary">Shop Apparel</Button>
+                    </article>
+
+                    <article className="rounded-3xl border-2 border-[#001F3F] bg-white p-4">
+                        <img src="https://chrissports.com/cdn/shop/files/NU1_1_800x.jpg?v=1715796828" alt="" />
+                        <h3 className="mt-4 text-lg font-semibold text-zinc-900">Campus Accessories</h3>
+                        <p className="mt-3 text-sm leading-6 text-zinc-600">
+                            Comfortable accessories for class days, and weekends.
                         </p>
                         <Button to="/products" className="mt-4" variant="primary">
-                            View Apparel
+                            View Accessories
                         </Button>
                     </article>
                 </div>

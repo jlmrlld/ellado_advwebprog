@@ -1,0 +1,108 @@
+const products = [
+  {
+    name: 'bulldogs-statement-tote',
+    title: 'Bulldogs Cap',
+    image: 'https://chrissports.com/cdn/shop/files/NU1_1_800x.jpg?v=1715796828',
+    category: 'Accessories',
+    price: 'PHP 499',
+    stock: 'In stock',
+    content: [
+      'A high-capacity canvas tote featuring the official Bulldogs varsity typography.',
+      'Constructed with heavy-duty fabric and reinforced stitching for carrying heavy textbooks and laptops.',
+      'Perfect for students who need a reliable, stylish bag for both class and game days.',
+    ],
+  },
+  {
+    name: 'nu-varsity-stickers-pack',
+    title: 'NU Varsity Stickers Pack',
+    image: 'https://chrissports.com/cdn/shop/files/NU_800x.jpg?v=1715785683',
+    category: 'Stationery',
+    price: 'PHP 249',
+    stock: 'In stock',
+    content: [
+      'A premium collection of weather-resistant vinyl stickers featuring Bulldogs branding.',
+      'Designed for personalizing laptops, tumblers, and notebooks with university pride.',
+      'Includes various logo iterations and varsity scripts that won’t fade or peel easily.',
+    ],
+  },
+  {
+    name: 'nu-bulldogs-pennant-banner',
+    title: 'NU Bulldogs Pennant Banner',
+    image: 'https://chrissports.com/cdn/shop/files/STICKERLONGNU_800x.jpg?v=1715795495',
+    category: 'Home & Decor',
+    price: 'PHP 299',
+    stock: 'In stock',
+    content: [
+      'A classic triangular felt pennant featuring the official National University Bulldogs typography and logo.',
+      'Perfect for decorating dorm rooms, study areas, or home offices to showcase your lifelong university pride.',
+      'Made with high-quality felt material and a durable side sleeve for easy hanging or mounting on walls.',
+    ],
+  },
+  {
+    name: 'nu-elite-varsity-jersey',
+    title: 'NU Elite Varsity Jersey',
+    image: 'https://chrissports.com/cdn/shop/files/NU_1_540x.png?v=1737336276',
+    category: 'Apparel',
+    price: 'PHP 899',
+    stock: 'In stock',
+    content: [
+      'The official on-court basketball jersey featuring breathable, moisture-wicking mesh.',
+      'Authentic Bulldogs graphics and colors engineered for high-performance sports or casual wear.',
+      'Lightweight and durable, making it an essential piece for every student athlete.',
+    ],
+  },
+  {
+    name: 'bulldogs-pullover-hoodie',
+    title: 'Bulldogs Pullover Hoodie',
+    image: 'https://chrissports.com/cdn/shop/files/NU1_bc340292-3c27-4719-a522-2a7d13d01610_360x.jpg?v=1730351674',
+    category: 'Apparel',
+    price: 'PHP 1,199',
+    stock: 'Preorder',
+    content: [
+      'A premium heavy-fleece hoodie designed for maximum comfort in air-conditioned classrooms.',
+      'Features a drawstring hood, kangaroo pocket, and the iconic NU shield on the chest.',
+      'A timeless piece of campus wear that offers warmth and a relaxed, classic fit.',
+    ],
+  },
+  {
+    name: 'nu-heritage-t-shirt',
+    title: 'NU Heritage T-Shirt',
+    image: 'https://chrissports.com/cdn/shop/files/NU1_540x.jpg?v=1715780181',
+    category: 'Apparel',
+    price: 'PHP 349',
+    stock: 'In stock',
+    content: [
+      'A 100% cotton crewneck shirt featuring a vintage-inspired Bulldogs graphic.',
+      'Soft-touch fabric ensures comfort for all-day campus walking and daily errands.',
+      'Available in the signature university colors to show your pride every day of the week.',
+    ],
+  },
+  {
+    name: 'bulldogs-pro-lanyard',
+    title: 'Bulldogs Pro Lanyard',
+    image: 'https://chrissports.com/cdn/shop/files/NUBLK1_360x.jpg?v=1730357290',
+    category: 'Accessories',
+    price: 'PHP 179',
+    stock: 'In stock',
+    content: [
+      'A sleek, high-density woven lanyard with a heavy-duty metal clasp for school IDs.',
+      'Includes a detachable buckle for easy scanning at campus turnstiles and library gates.',
+      'Built to last throughout the academic year while keeping your essentials secure.',
+    ],
+  },
+  {
+    name: 'nu-championship-jacket',
+    title: 'NU Championship Jacket',
+    image: 'https://chrissports.com/cdn/shop/files/JACKETNU1_360x.jpg?v=1730775856',
+    category: 'Apparel',
+    price: 'PHP 1,599',
+    stock: 'In stock',
+    content: [
+      'A limited-edition varsity windbreaker with a water-resistant shell and mesh lining.',
+      'Features bold contrast paneling in navy and gold with "Bulldogs" embroidered on the back.',
+      'The ultimate outer layer for outdoor events, rainy commutes, and representing the school.',
+    ],
+  },
+];
+
+export default products;
