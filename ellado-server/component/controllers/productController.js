@@ -1,13 +1,70 @@
+const { HttpStatus } = require("../config/constants");
 const Product = require("../models/Product");
+const Category = require("../models/Category");
 
 // Get all products
+//task 1,2,& 3
 exports.getProducts = async (req, res) => {
   try {
-    const products = await Product.find().populate("category_id");
+    const page = parseInt(req.query.page) || 1;
+    const limit = parseInt(req.query.limit) || 10;
+    const skip = (page - 1) * limit;
 
-    res.status(200).json(products);
+    const filter = {};
+
+    // Filter
+    if (req.query.category) {
+      const category = await Category.findOne({
+        category_name: req.query.category,
+      });
+
+      if (!category) {
+        return res.status(HttpStatus.OK).json([]);
+      }
+
+      filter.category_id = category._id;
+    }
+
+    // search
+    if (req.query.search) {
+      filter.$or = [
+        {
+          product_name: {
+            $regex: req.query.search,
+            $options: "i",
+          },
+        },
+        {
+          product_description: {
+            $regex: req.query.search,
+            $options: "i",
+          },
+        },
+      ];
+    }
+
+    // Sort products
+    let sort = {};
+
+    if (req.query.sort) {
+      sort[req.query.sort] = 1;
+    }
+
+    const products = await Product.find(filter)
+      .populate("category_id")
+      .sort(sort)
+      .skip(skip)
+      .limit(limit);
+
+    res.status(HttpStatus.OK).json({
+      success: true,
+      message: "Products retrieved successfully.",
+      count: products.length,
+      data: products,
+    });
   } catch (error) {
-    res.status(500).json({
+    res.status(HttpStatus.INTERNAL_SERVER_ERROR).json({
+      success: false,
       message: "Error fetching products",
       error: error.message,
     });
@@ -22,14 +79,14 @@ exports.getProductById = async (req, res) => {
     );
 
     if (!product) {
-      return res.status(404).json({
+      return res.status(HttpStatus.NOT_FOUND).json({
         message: "Product not found",
       });
     }
 
-    res.status(200).json(product);
+    res.status(HttpStatus.OK).json(product);
   } catch (error) {
-    res.status(500).json({
+    res.status(HttpStatus.INTERNAL_SERVER_ERROR).json({
       message: "Error fetching product",
       error: error.message,
     });
@@ -41,12 +98,12 @@ exports.createProduct = async (req, res) => {
   try {
     const product = await Product.create(req.body);
 
-    res.status(201).json({
+    res.status(HttpStatus.CREATED).json({
       message: "Product created successfully",
       product,
     });
   } catch (error) {
-    res.status(400).json({
+    res.status(HttpStatus.BAD_REQUEST).json({
       message: "Error creating product",
       error: error.message,
     });
@@ -66,17 +123,17 @@ exports.updateProduct = async (req, res) => {
     );
 
     if (!product) {
-      return res.status(404).json({
+      return res.status(HttpStatus.NOT_FOUND).json({
         message: "Product not found",
       });
     }
 
-    res.status(200).json({
+    res.status(HttpStatus.OK).json({
       message: "Product updated successfully",
       product,
     });
   } catch (error) {
-    res.status(400).json({
+    res.status(HttpStatus.BAD_REQUEST).json({
       message: "Error updating product",
       error: error.message,
     });
@@ -89,16 +146,16 @@ exports.deleteProduct = async (req, res) => {
     const product = await Product.findByIdAndDelete(req.params.id);
 
     if (!product) {
-      return res.status(404).json({
+      return res.status(HttpStatus.NOT_FOUND).json({
         message: "Product not found",
       });
     }
 
-    res.status(200).json({
+    res.status(HttpStatus.OK).json({
       message: "Product deleted successfully",
     });
   } catch (error) {
-    res.status(500).json({
+    res.status(HttpStatus.INTERNAL_SERVER_ERROR).json({
       message: "Error deleting product",
       error: error.message,
     });

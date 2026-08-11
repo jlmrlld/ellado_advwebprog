@@ -1,3 +1,5 @@
+const { HttpStatus } = require("../config/constants");
+
 const Review = require("../models/Reviews");
 
 // Get all reviews
@@ -7,9 +9,9 @@ exports.getReviews = async (req, res) => {
       .populate("product_id")
       .populate("user_id");
 
-    res.status(200).json(reviews);
+    res.status(HttpStatus.OK).json(reviews);
   } catch (error) {
-    res.status(500).json({
+    res.status(HttpStatus.INTERNAL_SERVER_ERROR).json({
       message: "Error fetching reviews",
       error: error.message,
     });
@@ -24,14 +26,14 @@ exports.getReviewById = async (req, res) => {
       .populate("user_id");
 
     if (!review) {
-      return res.status(404).json({
+      return res.status(HttpStatus.NOT_FOUND).json({
         message: "Review not found",
       });
     }
 
-    res.status(200).json(review);
+    res.status(HttpStatus.OK).json(review);
   } catch (error) {
-    res.status(500).json({
+    res.status(HttpStatus.INTERNAL_SERVER_ERROR).json({
       message: "Error fetching review",
       error: error.message,
     });
@@ -43,12 +45,12 @@ exports.createReview = async (req, res) => {
   try {
     const review = await Review.create(req.body);
 
-    res.status(201).json({
+    res.status(HttpStatus.CREATED).json({
       message: "Review created successfully",
       review,
     });
   } catch (error) {
-    res.status(400).json({
+    res.status(HttpStatus.BAD_REQUEST).json({
       message: "Error creating review",
       error: error.message,
     });
@@ -68,17 +70,17 @@ exports.updateReview = async (req, res) => {
     );
 
     if (!review) {
-      return res.status(404).json({
+      return res.status(HttpStatus.NOT_FOUND).json({
         message: "Review not found",
       });
     }
 
-    res.status(200).json({
+    res.status(HttpStatus.OK).json({
       message: "Review updated successfully",
       review,
     });
   } catch (error) {
-    res.status(400).json({
+    res.status(HttpStatus.BAD_REQUEST).json({
       message: "Error updating review",
       error: error.message,
     });
@@ -91,16 +93,16 @@ exports.deleteReview = async (req, res) => {
     const review = await Review.findByIdAndDelete(req.params.id);
 
     if (!review) {
-      return res.status(404).json({
+      return res.status(HttpStatus.NOT_FOUND).json({
         message: "Review not found",
       });
     }
 
-    res.status(200).json({
+    res.status(HttpStatus.OK).json({
       message: "Review deleted successfully",
     });
   } catch (error) {
-    res.status(500).json({
+    res.status(HttpStatus.INTERNAL_SERVER_ERROR).json({
       message: "Error deleting review",
       error: error.message,
     });
