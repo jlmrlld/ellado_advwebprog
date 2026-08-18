@@ -1,4 +1,6 @@
 const express = require("express");
+const authentication = require("../middleware/authentication");
+const authorization = require("../middleware/authorization");
 
 const {
   getUsers,
@@ -6,18 +8,23 @@ const {
   createUser,
   updateUser,
   deleteUser,
+  registerUser,
+  loginUser
 } = require("../controllers/usersController");
 
 const router = express.Router();
 
-router.get("/", getUsers);
+router.post("/register", registerUser);
+router.post("/login", loginUser);
 
-router.get("/:id", getUserById);
+router.get("/", authentication, authorization("Admin"), getUsers);
+router.get("/:id", authentication, authorization("Admin"), getUserById);
 
-router.post("/", createUser);
+router.post("/", authentication, authorization("Admin"), createUser);
 
-router.put("/:id", updateUser);
+router.delete("/:id", authentication, authorization("Admin"), deleteUser);
 
-router.delete("/:id", deleteUser);
+router.put("/:id", authentication, updateUser);
+
 
 module.exports = router;
