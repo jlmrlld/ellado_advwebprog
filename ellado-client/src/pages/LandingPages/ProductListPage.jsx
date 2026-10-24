@@ -1,53 +1,157 @@
-import Button from '../../components/Button.jsx';
-import ProductList from '../../components/ProductList.jsx';
-import products from '../../assets/product-content.js';
+import { useEffect, useState } from "react";
+import Button from "../../components/Button.jsx";
+import ProductList from "../../components/ProductList.jsx";
+import { fetchProducts } from "../../services/ProductService.js";
+import { fetchCategories } from "../../services/CategoryService.js";
 
 const ProductListPage = () => {
-  return (
-    <div className="flex w-full flex-col font-sans antialiased bg-white">
-      <section className="relative overflow-hidden bg-[#FF9D00] px-6 py-16 sm:px-10 sm:py-24 lg:px-12">
-        <div className="absolute top-0 right-0 -mr-20 -mt-20 h-64 w-64 rounded-full bg-white/20 blur-3xl" />
-        
-        <div className="relative mx-auto max-w-6xl">
-          <p className="mb-4 inline-block rounded-full bg-black/10 px-4 py-1 text-[11px] font-bold uppercase tracking-[0.3em] text-zinc-900">
-            Official Merchandise
-          </p>
-          <h1 className="max-w-2xl text-4xl font-black leading-tight text-zinc-900 sm:text-6xl">
-            Campus essentials <br /> in a <span className="text-white">simple grid.</span>
-          </h1>
-          <p className="mt-6 max-w-lg text-lg leading-relaxed text-zinc-800 font-medium">
-            Browse practical items for class, study, commute, and everyday campus routines.
-          </p>
-          <div className="mt-10">
-            <Button 
-              to="/" 
-              className="bg-white px-8 py-3 text-white rounded-full shadow-lg"
-            >
-              Back Home
-            </Button>
-          </div>
-        </div>
-      </section>
+  const [products, setProducts] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
+  const [categories, setCategories] = useState([]);
+  const [search, setSearch] = useState("");
+  const [category, setCategory] = useState("");
+
+  const loadProducts = async () => {
+    try {
+      setLoading(true);
+      setError("");
+
+      const params = {};
+
+      if (search.trim()) {
+        params.search = search.trim();
+      }
+
+      if (category) {
+        params.category = category;
+      }
+
+      const response = await fetchProducts(params);
+
+      console.log("Products response:", response.data);
+      
+      setProducts(response.data.data || []);
+    } catch (err) {
+      console.error("Failed to fetch products:", err);
+      setError("Failed to load products.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const loadCategories = async () => {
+    try {
+      const response = await fetchCategories();
+
+      console.log("Categories response:", response.data);
+
+      setCategories(response.data || []);
+    } catch (err) {
+      console.error("Failed to fetch categories:", err);
+    }
+  };
+
+  useEffect(() => {
+    loadCategories();
+  }, []);
+
+  useEffect(() => {
+    loadProducts();
+  }, [category]);
+
+  const handleSearch = (e) => {
+    e.preventDefault();
+    loadProducts();
+  }
+
+  return (
+    <div className="flex w-full flex-col bg-white font-sans antialiased">
+      
+
+      {/* Products */}
       <section className="px-6 py-12 sm:px-10 lg:px-12">
         <div className="mx-auto max-w-7xl">
           <div className="mb-12 flex flex-col items-center text-center sm:items-start sm:text-left">
             <p className="text-[11px] font-bold uppercase tracking-[0.3em] text-[#FF9D00]">
               Featured Collection
             </p>
+
             <h2 className="mt-2 text-3xl font-black tracking-tight text-zinc-900 sm:text-4xl">
               All Products
             </h2>
+
             <div className="mt-4 h-1.5 w-12 rounded-full bg-[#001F3F]" />
           </div>
 
+          <div className="mb-10 flex flex-col gap-4 md:flex-row">
+            <form
+              onSubmit={handleSearch}
+              className="flex flex-1 gap-3"
+            >
+              <input
+                type="text"
+                placeholder="Search products here"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                className="w-full rounded-xl border border-zinc-200 bg-zinc-50 px-4 py-3 text-sm text-zinc-900 outline-none transition focus:border-[#B0C4DE] focus:bg-white focus:ring-4 focus:ring-[#B0C4DE]/20"
+              />
+              <Button
+                type="submit"
+                className="rounded-xl bg-[#001F3F] px-6 py-3 text-white"
+              >
+                Search
+              </Button>
+            </form>
+
+            {/* Category */}
+            <select
+              value={category}
+              onChange={(e) => setCategory(e.target.value)}
+              className="rounded-xl border border-zinc-200 bg-zinc-50 px-4 py-3 text-sm text-zinc-700 outline-none focus:border-[#B0C4DE] focus:bg-white focus:ring-4 focus:ring-[#B0C4DE]/20"
+            >
+              <option value="">All Categories</option>
+
+              {categories.map((cat) => (
+                <option
+                  key={cat._id}
+                  value={cat.category_name}
+                >
+                  {cat.category_name}
+                </option>
+              ))}
+            </select>
+          </div>
+
           <div className="min-h-[400px]">
-            <ProductList products={products} />
+            {loading && (
+              <p className="text-center text-zinc-500">
+                Loading products...
+              </p>
+            )}
+
+            {error && (
+              <p className="text-center text-red-500">
+                {error}
+              </p>
+            )}
+
+            {!loading && !error && products.length === 0 && (
+              <p className="text-center text-zinc-500">
+                No products found.
+              </p>
+            )}
+
+            {!loading && !error && products.length > 0 && (
+              <ProductList products={products} />
+            )}
+
           </div>
         </div>
       </section>
     </div>
   );
-}
+};
 
 export default ProductListPage;

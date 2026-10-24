@@ -2,7 +2,6 @@ const { HttpStatus } = require("../config/constants");
 
 const Category = require("../models/Category");
 
-// Get all categories
 exports.getCategories = async (req, res) => {
   try {
     const categories = await Category.find();
@@ -16,7 +15,6 @@ exports.getCategories = async (req, res) => {
   }
 };
 
-// Get a single category
 exports.getCategoryById = async (req, res) => {
   try {
     const category = await Category.findById(req.params.id);
@@ -36,7 +34,6 @@ exports.getCategoryById = async (req, res) => {
   }
 };
 
-// Create a category
 exports.createCategory = async (req, res) => {
   try {
     const category = await Category.create(req.body);
@@ -53,7 +50,6 @@ exports.createCategory = async (req, res) => {
   }
 };
 
-// Update a category
 exports.updateCategory = async (req, res) => {
   try {
     const category = await Category.findByIdAndUpdate(
@@ -83,7 +79,6 @@ exports.updateCategory = async (req, res) => {
   }
 };
 
-// Delete a category
 exports.deleteCategory = async (req, res) => {
   try {
     const category = await Category.findByIdAndDelete(req.params.id);

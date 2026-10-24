@@ -1,4 +1,5 @@
 import { NavLink } from 'react-router-dom';
+import { useEffect, useState } from 'react';
 import logo from '../assets/img/nubdexchange_logo.png';
 
 const links = [
@@ -16,6 +17,30 @@ const navLinkClassName = ({ isActive }) =>
   ].join(' ');
 
 const NavBar = () => {
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [isAdmin, setIsAdmin] = useState(false);
+
+  useEffect(() => {
+    const token = localStorage.getItem("token");
+    const userData = localStorage.getItem("user");
+
+    setIsLoggedIn(!!token);
+
+    if (userData) {
+      try {
+        const user = JSON.parse(userData);
+        const loggedInUser = user.user || user;
+
+        setIsAdmin(loggedInUser.role === "Admin");
+      } catch (error) {
+        console.error("Failed to read user:", error);
+        setIsAdmin(false);
+      }
+    } else {
+      setIsAdmin(false);
+    }
+  }, []);
+
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-[#001F3F]/95 backdrop-blur-md">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
@@ -38,27 +63,89 @@ const NavBar = () => {
 
         <div className="flex items-center gap-6">
           <nav className="hidden items-center gap-1 md:flex">
-            {links.map((link) => (
-              <NavLink 
-                key={link.to} 
-                to={link.to} 
-                end={link.to === '/'} 
-                className={navLinkClassName}
-              >
-                {link.label}
-              </NavLink>
-            ))}
+            {!isAdmin && 
+              links.map((link) => (
+                <NavLink 
+                  key={link.to} 
+                  to={link.to} 
+                  end={link.to === '/'} 
+                  className={navLinkClassName}
+                >
+                  {link.label}
+                </NavLink>
+              ))}
+
+            {isLoggedIn && !isAdmin && ( 
+              <>
+                <NavLink
+                  to="/cart"
+                  className={navLinkClassName}
+                >
+                  Cart
+                </NavLink>
+
+                <NavLink
+                  to="/orders"
+                  className={navLinkClassName}
+                >
+                  Orders
+                </NavLink>
+              </>
+            )}
+
+            {isAdmin && (
+               <>
+                <NavLink
+                  to="/admin/products"
+                  className={navLinkClassName}
+                >
+                  Manage Products
+                </NavLink>
+
+                <NavLink
+                  to="/admin/orders"
+                  className={navLinkClassName}
+                >
+                  Manage Orders
+                </NavLink>
+
+                <NavLink
+                  to="/admin/reviews"
+                  className={navLinkClassName}
+                >
+                  Manage Reviews
+                </NavLink>
+
+                <NavLink
+                  to="/admin/users"
+                  className={navLinkClassName}
+                >
+                  Manage Users
+                </NavLink>
+              </>
+            )}
           </nav>
 
           <div className="hidden h-6 w-px bg-white/20 md:block" />
 
           <div className="flex items-center gap-3">
-            <NavLink 
-              to="/auth/signin" 
+            {!isLoggedIn && (
+              <NavLink
+                to="/auth/signin" 
               className="text-[11px] font-bold uppercase tracking-[0.2em] text-zinc-300 hover:text-white px-2 transition-colors"
-            >
-              Sign In
-            </NavLink>
+              >
+                Sign In
+              </NavLink>
+            )}
+
+            {isLoggedIn && (
+              <NavLink
+                to="/profile"
+                className={navLinkClassName}
+              >
+                Profile
+              </NavLink>
+            )}
           </div>
         </div>
       </div>

@@ -33,6 +33,11 @@ const userSchema = new mongoose.Schema(
       enum: ["Customer", "Admin"],
       default: "Customer",
     },
+
+    is_active: {
+      type: Boolean,
+      default: true,
+    },
   },
   {
     timestamps: true,

@@ -2,7 +2,6 @@ const { HttpStatus } = require("../config/constants");
 
 const Cart = require("../models/Cart");
 
-// Get all cart items
 exports.getCartItems = async (req, res) => {
   try {
     const cartItems = await Cart.find()
@@ -18,7 +17,23 @@ exports.getCartItems = async (req, res) => {
   }
 };
 
-// Get cart item by ID
+exports.getCartItemsByUserId = async (req, res) => {
+  try {
+    const cartItems = await Cart.find({
+      user_id: req.params.userId,
+    })
+      .populate("user_id")
+      .populate("product_id");
+
+    res.status(HttpStatus.OK).json(cartItems);
+  } catch (error) {
+    res.status(HttpStatus.INTERNAL_SERVER_ERROR).json({
+      message: "Error fetching cart items for user",
+      error: error.message,
+    });
+  }
+};
+
 exports.getCartItemById = async (req, res) => {
   try {
     const cartItem = await Cart.findById(req.params.id)
@@ -40,7 +55,6 @@ exports.getCartItemById = async (req, res) => {
   }
 };
 
-// Add item to cart
 exports.createCartItem = async (req, res) => {
   try {
     const cartItem = await Cart.create(req.body);
@@ -57,7 +71,6 @@ exports.createCartItem = async (req, res) => {
   }
 };
 
-// Update cart item
 exports.updateCartItem = async (req, res) => {
   try {
     const cartItem = await Cart.findByIdAndUpdate(
@@ -87,7 +100,6 @@ exports.updateCartItem = async (req, res) => {
   }
 };
 
-// Remove item from cart
 exports.deleteCartItem = async (req, res) => {
   try {
     const cartItem = await Cart.findByIdAndDelete(req.params.id);

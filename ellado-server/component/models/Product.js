@@ -39,6 +39,12 @@ const productSchema = new mongoose.Schema(
       trim: true,
     },
 
+    image_public_id: {
+      type: String,
+      default: "",
+      trim: true,
+    },
+
     availability_status: {
       type: String,
       enum: ["Available", "Unavailable"],

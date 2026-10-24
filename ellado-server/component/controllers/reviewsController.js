@@ -1,8 +1,6 @@
 const { HttpStatus } = require("../config/constants");
-
 const Review = require("../models/Reviews");
 
-// Get all reviews
 exports.getReviews = async (req, res) => {
   try {
     const reviews = await Review.find()
@@ -18,7 +16,23 @@ exports.getReviews = async (req, res) => {
   }
 };
 
-// Get a single review
+exports.getReviewsByProduct = async (req, res) => {
+  try {
+    const reviews = await Review.find({
+      product_id: req.params.productId,
+    })
+      .populate("product_id")
+      .populate("user_id");
+
+    res.status(200).json(reviews);
+  } catch (error) {
+    res.status(500).json({
+      message: "Error fetching product reviews",
+      error: error.message,
+    });
+  }
+};
+
 exports.getReviewById = async (req, res) => {
   try {
     const review = await Review.findById(req.params.id)
@@ -40,7 +54,6 @@ exports.getReviewById = async (req, res) => {
   }
 };
 
-// Create a review
 exports.createReview = async (req, res) => {
   try {
     const review = await Review.create(req.body);
@@ -57,7 +70,6 @@ exports.createReview = async (req, res) => {
   }
 };
 
-// Update a review
 exports.updateReview = async (req, res) => {
   try {
     const review = await Review.findByIdAndUpdate(
@@ -87,7 +99,6 @@ exports.updateReview = async (req, res) => {
   }
 };
 
-// Delete a review
 exports.deleteReview = async (req, res) => {
   try {
     const review = await Review.findByIdAndDelete(req.params.id);

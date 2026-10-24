@@ -26,7 +26,7 @@ The current project is **BulldogEx Shop**, a low-fidelity e-commerce wireframe f
 Install dependencies inside the client app:
 
 ```bash
-cd robles-client
+cd ellado-client
 npm install
 ```
 

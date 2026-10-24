@@ -39,13 +39,11 @@ const orderSchema = new mongoose.Schema(
 
     shipping_address: {
       type: String,
-      required: true,
       trim: true,
     },
 
     payment_method: {
       type: String,
-      required: true,
       trim: true,
     },
 
@@ -61,8 +59,8 @@ const orderSchema = new mongoose.Schema(
       enum: [
         "Pending",
         "Processing",
-        "Shipped",
-        "Delivered",
+        "Ready for Claiming",
+        "Claimed",
         "Cancelled",
       ],
       default: "Pending",

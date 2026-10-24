@@ -5,6 +5,7 @@ const API = axios.create({
 });
 
 export const fetchReviews = () => API.get("/");
+export const fetchReviewsByProduct = (productId) => API.get(`/product/${productId}`);
 export const fetchReviewById = (id) => API.get(`/${id}`);
 export const createReview = (data) => API.post("/", data);
 export const updateReview = (id, data) => API.put(`/${id}`, data);
